@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOVE DOCTOR : SECRET - 병원 비밀연애 시뮬레이션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="stage">
+    <div id="game">
+
+      <!-- 배경 -->
+      <div id="bg"></div>
+
+      <!-- 캐릭터 (표정은 script.js 1-2번 FACES에서 바꿔요) -->
+      <div id="character" class="hidden">
+        <img id="char-img" src="image/sujeong_basic.png" alt="">
+        <div id="char-placeholder" class="hidden">사진 자리</div>
+      </div>
+
+      <!-- 대화창 -->
+      <div id="dialogue-box" class="hidden">
+        <div id="name-tag"></div>
+        <div id="text"></div>
+        <div id="next-mark">▼</div>
+      </div>
+
+      <!-- 호감도 효과 -->
+      <div id="love-fx"></div>
+
+      <!-- 선택지 -->
+      <div id="choices" class="hidden">
+        <div id="choice-title"></div>
+        <div id="choice-list"></div>
+      </div>
+
+      <!-- 미니게임 -->
+      <div id="minigame" class="hidden">
+        <div id="mg-panel">
+          <div id="mg-title"></div>
+          <div id="mg-info"></div>
+          <div id="mg-area"></div>
+          <div id="mg-result"></div>
+        </div>
+      </div>
+
+      <!-- 타이틀 화면 -->
+      <div id="title-screen" class="screen">
+        <div class="title-group">
+          <div class="logo-wrap">
+            <h1 class="logo"><span class="love">LOVE</span><span class="doctor">DOCTOR</span></h1>
+            <span class="secret-tag">SECRET</span>
+            <span class="heart h1">♥</span>
+            <span class="heart h2">♥</span>
+          </div>
+          <p class="logo-sub">🤫 병원 비밀연애 시뮬레이션 🤫</p>
+          <p id="main-badge" class="hidden"></p>
+          <div class="menu">
+            <button class="jelly pink" id="btn-start">START</button>
+            <button class="jelly yellow i18n" id="btn-howto">게임 방법</button>
+            <button class="jelly blue i18n" id="btn-album">엔딩 도감</button>
+            <button class="jelly pink" id="btn-photos">📸 사진첩</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 이름 입력 + 캐릭터 선택 -->
+      <div id="name-screen" class="screen hidden">
+        <div class="panel">
+          <h2 class="i18n">당신의 이름은?</h2>
+          <input id="name-input" type="text" placeholder="이름 입력 (최대 6자)" maxlength="6" autocomplete="off">
+          <p>누구와 비밀연애 중인가요?</p>
+          <button class="jelly pink" id="btn-sujeong">♥ 계수정</button>
+          <button class="jelly blue" id="btn-wonjin">♥ 조원진</button>
+          <button class="text-btn i18n" id="btn-back">← 돌아가기</button>
+        </div>
+      </div>
+
+      <!-- 문자 장면 (엔딩 / 가짜 AI 문자) -->
+      <div id="phone-scene" class="hidden">
+        <div id="phone">
+          <div class="phone-notch"></div>
+          <div id="phone-noti"><b>💬 계수정</b><span>사진을 보냈습니다.</span></div>
+          <div class="phone-header" id="phone-name">‹ 계수정</div>
+          <div id="phone-chat"></div>
+          <div id="phone-replies"></div>
+        </div>
+        <div id="phone-skip" class="i18n">클릭하면 건너뛰기 ▶</div>
+      </div>
+
+      <!-- 들킬 위험 게이지 -->
+      <div id="danger-hud" class="hidden">
+        <span class="danger-label">🤫 들킬 위험</span>
+        <div class="danger-bar"><div class="danger-fill"></div></div>
+        <span class="danger-num">0%</span>
+      </div>
+
+      <!-- 몰래 찍은 사진 -->
+      <div id="photo-scene" class="hidden">
+        <div class="polaroid"><div class="tape"></div><img alt=""><p class="polaroid-caption"></p></div>
+        <div class="photo-tip">📸 찰칵! · 클릭하면 계속 ▶</div>
+      </div>
+
+      <!-- DAY 카드 -->
+      <div id="day-card" class="hidden"><b></b><span></span></div>
+
+      <!-- 숨은 단어 알림 / 화면 번쩍 -->
+      <div id="toast" class="hidden"></div>
+      <div id="flash"></div>
+
+      <!-- 엔딩 화면 -->
+      <div id="ending-screen" class="screen hidden">
+        <div class="ending-box">
+          <p id="ending-label">ENDING</p>
+          <h2 id="ending-title"></h2>
+          <p id="ending-score"></p>
+          <p id="ending-text"></p>
+          <div class="ending-buttons">
+            <button class="jelly pink i18n" id="btn-restart">♥ 다시하기 ♥</button>
+            <button class="jelly blue i18n" id="btn-album2">엔딩 도감</button>
+            <button class="jelly yellow" id="btn-photos2">📸 사진첩</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배경음악 -->
+      <audio id="bgm" src="sound/bgm.mp3" loop preload="auto"></audio>
+      <button id="btn-sound" title="배경음악 켜기/끄기">♪</button>
+
+      <!-- 팝업 (게임 방법 / 엔딩 도감) -->
+      <div id="popup" class="hidden">
+        <div class="popup-box">
+          <h2 id="popup-title"></h2>
+          <div id="popup-body"></div>
+          <button class="jelly pink i18n" id="popup-close">닫기</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
